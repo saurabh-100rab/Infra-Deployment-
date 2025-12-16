@@ -5,7 +5,13 @@ terraform {
       version = "4.56.0"
     }
   }
- 
+  backend "azurerm" {
+    resource_group_name  = "saurabhrg" 
+    storage_account_name = "saurabhstg3110"                      
+    container_name       = "saurabh"                       
+    key                  = "prod.terraform.tfstate"       
+
+  }
 }
 
 provider "azurerm" {
