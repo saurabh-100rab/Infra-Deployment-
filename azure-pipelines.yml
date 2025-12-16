@@ -8,7 +8,7 @@ trigger:
       - feature/*
 
 pool:
-  default
+  name: Default
 
 stages:
 # ---------------- INIT ----------------
