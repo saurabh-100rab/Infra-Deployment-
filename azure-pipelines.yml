@@ -37,6 +37,18 @@ stages:
   - job: plan_job
     steps:
     - task: TerraformTask@5
+      displayName: Terraform Init (Plan Stage)
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/rg-stg'
+        backendServiceArm: 'sharmaserviceconnection'
+        backendAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
+        backendAzureRmResourceGroupName: 'saurabhrg'
+        backendAzureRmStorageAccountName: 'saurabhstg3110'
+        backendAzureRmContainerName: 'saurabh'
+        backendAzureRmKey: 'prod.terraform.tfstate'
+    - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
         command: 'plan'
