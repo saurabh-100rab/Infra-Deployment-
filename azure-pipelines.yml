@@ -1,0 +1,80 @@
+#yeh pipeline just practice ke leye hai rg,stg,vnet&subnet banaya hai 
+
+trigger:
+  branches:
+    include:
+      - main
+    exclude:
+      - feature
+pool:
+  default
+stages
+  stage:init 
+  displayName: terraform init
+  jobs:
+   job : job1
+    steps:
+-   task: TerraformTask@5
+     inputs:
+      provider: 'azurerm'
+      command: 'init'
+      workingDirectory: '$(System.DefaultWorkingDirectory)/rg&stg'
+      backendServiceArm: 'sharmaserviceconnection'
+      backendAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
+      backendAzureRmResourceGroupName: 'saurabhrg'
+      backendAzureRmStorageAccountName: 'saurabhstg3110'
+      backendAzureRmContainerName: 'saurabh'
+      backendAzureRmKey: 'prod.terraform.tfstate'
+
+   stage :plan
+   displayName : terraform plan
+   jobs:
+   - job: job2 
+   - task: TerraformTask@5
+     inputs:
+       provider: 'azurerm'
+       command: 'plan'
+       workingDirectory: '$(System.DefaultWorkingDirectory)/rg&stg'
+       environmentServiceNameAzureRM: 'sharmaserviceconnection'
+       environmentAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
+   stage: validation
+  displayName: manualvalidation
+  dependsOn: plan
+  pool: server
+  jobs:
+  - job: job3
+    pool: server
+    - task: ManualValidation@1
+      inputs:
+        notifyUsers: 'saurabh'
+        approvers: 'saurabh'
+        instructions: 'kar de approve'
+   stage: apply 
+  displayName: apply
+  dependsOn: validation
+  jobs:
+  - job: job4
+   
+  -  task: TerraformTask@5
+     inputs:
+      provider: 'azurerm'
+      command: 'init'
+      workingDirectory: '$(System.DefaultWorkingDirectory)/rg&stg'
+      backendServiceArm: 'sharmaserviceconnection'
+      backendAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
+      backendAzureRmResourceGroupName: 'saurabhrg'
+      backendAzureRmStorageAccountName: 'saurabhstg3110'
+      backendAzureRmContainerName: 'saurabh'
+      backendAzureRmKey: 'prod.terraform.tfstate'
+      
+   - task: TerraformTask@5
+     inputs:
+       provider: 'azurerm'
+       command: 'apply'
+       workingDirectory: '$(System.DefaultWorkingDirectory)/rg&stg'
+       environmentServiceNameAzureRM: 'sharmaserviceconnection'
+       environmentAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
+     
+
+
+
