@@ -1,5 +1,7 @@
 # Practice pipeline: RG, Storage, VNet & Subnet
 
+# Practice pipeline: RG, Storage, VNet & Subnet
+
 trigger:
   branches:
     include:
@@ -21,7 +23,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/rg-stg'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Dev'
         backendServiceArm: 'sharmaserviceconnection'
         backendAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
         backendAzureRmResourceGroupName: 'saurabhrg'
@@ -41,7 +43,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/rg-stg'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Dev'
         backendServiceArm: 'sharmaserviceconnection'
         backendAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
         backendAzureRmResourceGroupName: 'saurabhrg'
@@ -52,7 +54,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'plan'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/rg-stg'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Dev'
         environmentServiceNameAzureRM: 'sharmaserviceconnection'
         environmentAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
 
@@ -80,7 +82,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/rg-stg'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Dev'
         backendServiceArm: 'sharmaserviceconnection'
         backendAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
         backendAzureRmResourceGroupName: 'saurabhrg'
@@ -92,6 +94,6 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'apply'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/rg-stg'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Dev'
         environmentServiceNameAzureRM: 'sharmaserviceconnection'
         environmentAzureRmOverrideSubscriptionID: '98473d5b-c639-404e-9bf2-91559fe65ff8'
